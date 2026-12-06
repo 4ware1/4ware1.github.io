@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151619">
+  <meta name="theme-color" content="#10100f">
   <meta name="description" content="Portfolio de 4ware1. Writeups de TryHackMe y Hack The Box, certificaciones y notas de pentesting.">
   <title>4ware1 · Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,30 +11,35 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/about"><span class="brand-mark" aria-hidden="true">4</span><span>4ware1</span></a>
+    <a class="brand" href="#/about">4ware1<span class="brand-host">@portfolio</span></a>
     <nav class="topnav" aria-label="Enlaces">
-      <button type="button" id="terminal-toggle" aria-controls="terminal-window" aria-expanded="false"><span class="shell-symbol" aria-hidden="true">›_</span> Terminal</button>
+      <button type="button" id="terminal-toggle" aria-controls="terminal-window" aria-expanded="false"><span class="shell-symbol" aria-hidden="true">&gt;_</span> terminal</button>
       <a href="https://github.com/4ware1">GitHub</a>
     </nav>
   </header>
   <main class="desktop">
     <section class="app-window" aria-label="Portfolio de 4ware1">
-      <header class="window-bar"><span class="window-icon" aria-hidden="true"></span><span id="window-title">4ware1</span></header>
+      <header class="window-bar"><span class="session-name">portfolio</span><span id="window-title">4ware1</span></header>
       <div class="window-content">
         <nav class="file-sidebar" aria-label="Secciones">
-          <a class="sidebar-item" data-location="about" href="#/about"><span class="file-icon" aria-hidden="true"></span> Sobre mí</a>
-          <a class="sidebar-item" data-location="certificates" href="#/certificates"><span class="file-icon" aria-hidden="true"></span> Certificados</a>
-          <span class="sidebar-label">Writeups</span>
-          <a class="sidebar-item" data-location="tryhackme" href="#/tryhackme"><span class="folder-icon" aria-hidden="true"></span> TryHackMe</a>
-          <a class="sidebar-item" data-location="hackthebox" href="#/hackthebox"><span class="folder-icon" aria-hidden="true"></span> Hack The Box</a>
+          <span class="tree-root" aria-hidden="true">~/</span>
+          <a class="sidebar-item" data-location="about" href="#/about" aria-label="Sobre mí"><span class="tree-branch" aria-hidden="true">├─</span>about.txt</a>
+          <a class="sidebar-item" data-location="certificates" href="#/certificates" aria-label="Certificados"><span class="tree-branch" aria-hidden="true">├─</span>certificates/</a>
+          <span class="sidebar-label"><span class="tree-branch" aria-hidden="true">└─</span>writeups/</span>
+          <a class="sidebar-item nested" data-location="tryhackme" href="#/tryhackme" aria-label="TryHackMe"><span class="tree-branch" aria-hidden="true">├─</span>tryhackme/</a>
+          <a class="sidebar-item nested" data-location="hackthebox" href="#/hackthebox" aria-label="Hack The Box"><span class="tree-branch" aria-hidden="true">└─</span>hackthebox/</a>
         </nav>
         <div class="view" id="view"></div>
       </div>
+      <footer class="workbench-footer">
+        <button type="button" data-focus-search><kbd>/</kbd> buscar</button>
+        <span><kbd>Ctrl + `</kbd> terminal</span>
+      </footer>
     </section>
   </main>
   <section class="terminal-window" id="terminal-window" aria-label="Terminal interactiva" hidden>
     <header class="terminal-bar" id="terminal-handle" tabindex="0" aria-label="Mover terminal. Alt más F7 activa el movimiento con el teclado.">
-      <span><span class="shell-symbol" aria-hidden="true">›_</span> Terminal</span>
+      <span><span class="shell-symbol" aria-hidden="true">&gt;_</span> 4ware1: shell</span>
       <div class="window-actions">
         <button type="button" id="terminal-minimize" aria-label="Minimizar terminal" title="Minimizar">−</button>
         <button type="button" id="terminal-maximize" aria-label="Maximizar terminal" aria-pressed="false" title="Maximizar">□</button>

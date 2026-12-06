@@ -23,6 +23,7 @@
   });
   let query = '';
   let filter = 'all';
+  let searchFocusRequested = false;
   let cwd = '/home/4ware1';
   const history = [];
   let historyIndex = 0;
@@ -35,6 +36,11 @@
     const target = `#/${route}`;
     if (location.hash === target) render();
     else location.hash = target;
+  }
+
+  function focusSearch() {
+    searchFocusRequested = true;
+    navigate('tryhackme');
   }
 
   function routeName() {
@@ -58,7 +64,6 @@
     const difficulty = difficultyLabels[machine.difficulty] || '—';
     return `<tr>
       <th scope="row"><a class="file-button" data-open="${escapeHtml(machine.slug)}" href="#/tryhackme/${machine.slug}">
-        <span class="file-icon" aria-hidden="true"></span>
         <span>${escapeHtml(machine.slug)}<span class="file-extension">.md</span></span>
       </a></th>
       <td class="difficulty-column">${difficulty}</td>
@@ -83,7 +88,7 @@
       <div class="catalog-toolbar">
         <h1>TryHackMe</h1>
         <div class="catalog-controls">
-          <input class="search-field" id="machine-search" type="search" placeholder="Buscar archivos" value="${escapeHtml(query)}" aria-label="Buscar máquinas">
+          <label class="search-control"><span aria-hidden="true">/</span><input class="search-field" id="machine-search" type="search" placeholder="Buscar archivos" value="${escapeHtml(query)}" aria-label="Buscar máquinas"></label>
           <select id="difficulty-filter" class="difficulty-filter" aria-label="Filtrar por dificultad">
             <option value="all">Dificultad</option><option value="Easy">Fácil</option><option value="Medium">Media</option>
           </select>
@@ -163,6 +168,10 @@
       else renderFiles();
     } else renderAbout();
     document.documentElement.scrollTop = 0;
+    if (searchFocusRequested) {
+      document.getElementById('machine-search').focus();
+      searchFocusRequested = false;
+    }
   }
 
   function terminalLine(text, kind = '') {
@@ -325,12 +334,18 @@
     }
   });
   document.addEventListener('keydown', event => {
+    const editing = event.target.closest?.('input, textarea, select, [contenteditable]');
+    if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey && terminal.hidden) {
+      event.preventDefault();
+      focusSearch();
+    }
     if (event.ctrlKey && event.key === '`') {
       event.preventDefault();
       if (terminal.hidden) terminalWindow.open();
       else terminalWindow.close();
     }
   });
+  document.querySelector('[data-focus-search]').addEventListener('click', focusSearch);
 
   updatePrompt();
   terminalLine('Escribí help para ver los comandos.');
