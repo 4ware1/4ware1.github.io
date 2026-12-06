@@ -4,9 +4,9 @@ Portfolio en [4ware1.github.io](https://4ware1.github.io/) con presentación, ce
 
 ## Interfaz
 
-Interfaz simple de archivos con colores inspirados en Kali: azul oscuro y acentos fríos. `/` abre la búsqueda; <kbd>Ctrl</kbd> + <kbd>&#96;</kbd> muestra la terminal, que se puede arrastrar desde su barra superior.
+Interfaz simple de archivos en negro y grises. `/` abre la búsqueda; <kbd>Ctrl</kbd> + <kbd>&#96;</kbd> muestra la terminal, que se puede arrastrar desde su barra superior.
 
-![Catálogo de writeups y terminal flotante](docs/previews/kali-style.png)
+![Catálogo de writeups y terminal flotante](docs/previews/black-theme.png)
 
 ## Contenido
 
