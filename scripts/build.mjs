@@ -69,5 +69,5 @@ const pendingHtb = [
   { slug: 'bastard', title: 'Bastard', difficulty: 'Medium', tags: ['Windows', 'Drupal'] },
   { slug: 'devel', title: 'Devel', difficulty: 'Easy', tags: ['Windows', 'FTP'] }
 ];
-fs.writeFileSync(path.join(root, 'data.js'), `window.PORTFOLIO_DATA = ${JSON.stringify({ machines, pendingHtb })};\n`);
+fs.writeFileSync(path.join(root, 'assets/js/data.js'), `window.PORTFOLIO_DATA = ${JSON.stringify({ machines, pendingHtb })};\n`);
 console.log(`Generados ${machines.length} writeups completos.`);

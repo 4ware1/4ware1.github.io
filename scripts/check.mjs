@@ -13,7 +13,10 @@ const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), {
 const { window } = dom;
 const { document } = window;
 for (const filename of ['data.js', 'terminal-window.js', 'app.js']) {
-  window.eval(fs.readFileSync(path.join(root, filename), 'utf8'));
+  window.eval(fs.readFileSync(path.join(root, 'assets/js', filename), 'utf8'));
+}
+for (const asset of document.querySelectorAll('link[href], script[src]')) {
+  assert.ok(fs.existsSync(path.join(root, asset.getAttribute('href') || asset.getAttribute('src'))));
 }
 const nextRoute = () => new Promise(resolve => setTimeout(resolve, 15));
 async function navigate(route) {

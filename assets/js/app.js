@@ -142,7 +142,7 @@
         <div class="certificate-heading"><div><h2>eJPT</h2><p>Junior Penetration Tester · INE</p><p class="certificate-date">Marzo de 2026</p></div>
           <a href="https://certs.ine.com/3434d21f-3aed-4e86-80bb-85ea674c7f30#acc.eFVgM5pi" target="_blank" rel="noopener noreferrer">Verificar certificado</a>
         </div>
-        <img class="certificate-image" src="ejpt.png" alt="Certificado eJPT de 4ware1" loading="lazy">
+        <img class="certificate-image" src="assets/images/ejpt.png" alt="Certificado eJPT de 4ware1" loading="lazy">
       </div>`;
   }
 

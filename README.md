@@ -12,11 +12,11 @@ Interfaz simple de archivos con colores inspirados en Kali: azul oscuro y acento
 
 Los textos están en `writeups/tryhackme/<máquina>/README.md`. El índice y los filtros usan `writeups/catalog.json`. Las entradas de Hack The Box todavía tienen sus writeups pendientes.
 
-Para actualizar los textos o el catálogo, generá `data.js` y ejecutá las comprobaciones con Node.js 22 o posterior.
+La raíz contiene `index.html` para GitHub Pages. Los estilos, scripts e imágenes del sitio están en `assets/`; `scripts/` contiene la generación y las comprobaciones. Para actualizar los textos o el catálogo, generá `assets/js/data.js` y ejecutá las comprobaciones con Node.js 22 o posterior.
 
 ```bash
 npm ci
 npm test
 ```
 
-GitHub Pages sirve los archivos de la raíz desde `main`. Incluí el `data.js` generado cuando publiques un cambio de contenido.
+GitHub Pages sirve los archivos de la raíz desde `main`. Incluí el `assets/js/data.js` generado cuando publiques un cambio de contenido.
