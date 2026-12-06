@@ -13,6 +13,7 @@ const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), {
 });
 const { window } = dom;
 const { document } = window;
+assert.equal(document.documentElement.lang, 'en');
 for (const filename of ['data.js', 'terminal-window.js', 'app.js']) {
   window.eval(fs.readFileSync(path.join(root, 'assets/js', filename), 'utf8'));
 }
@@ -20,7 +21,7 @@ for (const asset of document.querySelectorAll('link[href], script[src]')) {
   const url = new URL(asset.getAttribute('href') || asset.getAttribute('src'), window.location.href);
   assert.ok(fs.existsSync(path.join(root, decodeURIComponent(url.pathname.slice(1)))));
 }
-for (const filename of ['data.js', 'app.js']) {
+for (const filename of ['data.js', 'terminal-window.js', 'app.js']) {
   const script = fs.readFileSync(path.join(root, 'assets/js', filename));
   const version = createHash('sha256').update(script).digest('hex').slice(0, 12);
   assert.equal(document.querySelector(`script[src^="assets/js/${filename}"]`).getAttribute('src'), `assets/js/${filename}?v=${version}`);
@@ -36,7 +37,9 @@ function command(text) {
 }
 
 assert.match(document.getElementById('view').textContent, /OSCP/);
+assert.match(document.getElementById('view').textContent, /Location/);
 await navigate('certificates');
+assert.match(document.querySelector('#view h1').textContent, /Certificates/);
 assert.ok(document.querySelector('a[href^="https://certs.ine.com/"]'));
 assert.ok(fs.existsSync(path.join(root, document.querySelector('.certificate-image').getAttribute('src'))));
 const searchShortcut = new window.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
@@ -68,6 +71,7 @@ await navigate('tryhackme/vulnnet-v1');
 assert.match(document.getElementById('article').textContent, /Initial Reconnaissance/);
 assert.match(document.getElementById('article').textContent, /Privilege Escalation/);
 assert.equal(document.querySelectorAll('#article img').length, 2);
+assert.equal(document.getElementById('article').lang, 'en');
 for (const image of document.querySelectorAll('#article img')) {
   assert.ok(fs.existsSync(path.join(root, decodeURIComponent(image.getAttribute('src')))));
 }
@@ -83,13 +87,16 @@ for (const machine of window.PORTFOLIO_DATA.machines) {
 document.getElementById('terminal-toggle').click();
 assert.equal(document.getElementById('terminal-window').hidden, false);
 command('whoami');
-assert.match(document.querySelector('#terminal-output .terminal-line:last-child').textContent, /TryHackMe y Hack The Box:[\s\S]*OSCP/);
+assert.match(document.querySelector('#terminal-output .terminal-line:last-child').textContent, /TryHackMe and Hack The Box:[\s\S]*OSCP/);
+command('help');
+assert.match(document.querySelector('#terminal-output .terminal-line:last-child').textContent, /Alt\+F7/);
 command('ls about.txt');
 assert.equal(document.querySelector('#terminal-output .terminal-line:last-child').textContent, 'about.txt');
 command('cd writeups/tryhackme');
 command('cat smol.md');
 await nextRoute();
 assert.match(document.getElementById('article').textContent, /Reconocimiento/);
+assert.equal(document.getElementById('article').lang, 'es');
 command('cd ../../certificates');
 await nextRoute();
 assert.match(document.getElementById('view').textContent, /eJPT/);
@@ -110,4 +117,4 @@ await navigate('hackthebox');
 assert.equal(document.querySelectorAll('.pending-table tbody tr').length, 7);
 assert.equal(document.querySelectorAll('.pending-table a').length, 0);
 window.close();
-console.log('Verificados los writeups completos, las imágenes locales, el certificado, la navegación y la terminal flotante.');
+console.log('Verified full writeups, local images, the certificate, navigation, and the floating terminal.');

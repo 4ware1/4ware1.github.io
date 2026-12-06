@@ -118,8 +118,8 @@
       panel.classList.toggle('is-maximized', maximized);
       if (maximize) {
         maximize.setAttribute('aria-pressed', String(maximized));
-        maximize.setAttribute('aria-label', maximized ? 'Restaurar terminal' : 'Maximizar terminal');
-        maximize.title = maximized ? 'Restaurar' : 'Maximizar';
+        maximize.setAttribute('aria-label', maximized ? 'Restore terminal' : 'Maximize terminal');
+        maximize.title = maximized ? 'Restore' : 'Maximize';
       }
       positionWindow();
       focusInput();
@@ -132,7 +132,7 @@
     handle.style.touchAction = 'none';
     handle.style.cursor = 'grab';
     if (!handle.hasAttribute('tabindex')) handle.tabIndex = 0;
-    if (!handle.title) handle.title = 'Arrastrar para mover. Alt+F7 permite mover con las flechas.';
+    if (!handle.title) handle.title = 'Drag to move. Press Alt+F7 to move with the arrow keys.';
 
     handle.addEventListener('pointerdown', (event) => {
       if (maximized || pointerMove || event.button !== 0 || event.isPrimary === false || isControl(event.target)) return;
