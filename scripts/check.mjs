@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), {
+  url: 'https://4ware1.github.io/',
+  runScripts: 'outside-only',
+  pretendToBeVisual: true
+});
+const { window } = dom;
+const { document } = window;
+for (const filename of ['data.js', 'terminal-window.js', 'app.js']) {
+  window.eval(fs.readFileSync(path.join(root, filename), 'utf8'));
+}
+const nextRoute = () => new Promise(resolve => setTimeout(resolve, 15));
+async function navigate(route) {
+  window.location.hash = `#/${route}`;
+  await nextRoute();
+}
+function command(text) {
+  document.getElementById('terminal-input').value = text;
+  document.getElementById('terminal-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+}
+
+assert.match(document.getElementById('view').textContent, /OSCP/);
+await navigate('certificates');
+assert.ok(document.querySelector('a[href^="https://certs.ine.com/"]'));
+assert.ok(fs.existsSync(path.join(root, document.querySelector('.certificate-image').getAttribute('src'))));
+await navigate('tryhackme');
+assert.equal(document.querySelectorAll('#machine-list tr').length, 13);
+const search = document.getElementById('machine-search');
+search.value = 'clipbucket';
+search.dispatchEvent(new window.Event('input', { bubbles: true }));
+assert.equal(document.querySelectorAll('#machine-list tr').length, 1);
+const machineLink = document.querySelector('[data-open]');
+assert.match(machineLink.textContent, /vulnnet-v1/);
+await navigate('tryhackme/vulnnet-v1');
+assert.match(document.getElementById('article').textContent, /Initial Reconnaissance/);
+assert.match(document.getElementById('article').textContent, /Privilege Escalation/);
+assert.equal(document.querySelectorAll('#article img').length, 2);
+for (const image of document.querySelectorAll('#article img')) {
+  assert.ok(fs.existsSync(path.join(root, decodeURIComponent(image.getAttribute('src')))));
+}
+for (const machine of window.PORTFOLIO_DATA.machines) {
+  const content = new JSDOM(machine.html).window.document;
+  assert.ok(content.body.textContent.length > 600, `Writeup incompleto: ${machine.slug}`);
+  assert.equal(content.querySelectorAll('script, iframe, object').length, 0);
+  for (const element of content.querySelectorAll('*')) {
+    assert.ok([...element.attributes].every(attribute => !attribute.name.startsWith('on')));
+  }
+}
+
+document.getElementById('terminal-toggle').click();
+assert.equal(document.getElementById('terminal-window').hidden, false);
+command('cd writeups/tryhackme');
+command('cat smol.md');
+await nextRoute();
+assert.match(document.getElementById('article').textContent, /Reconocimiento/);
+command('cd ../../certificates');
+await nextRoute();
+assert.match(document.getElementById('view').textContent, /eJPT/);
+document.getElementById('terminal-maximize').click();
+assert.equal(document.getElementById('terminal-maximize').getAttribute('aria-pressed'), 'true');
+document.getElementById('terminal-maximize').click();
+assert.equal(document.getElementById('terminal-maximize').getAttribute('aria-pressed'), 'false');
+const handle = document.getElementById('terminal-handle');
+const panel = document.getElementById('terminal-window');
+const left = parseFloat(panel.style.left);
+handle.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'F7', altKey: true, bubbles: true }));
+handle.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+assert.ok(parseFloat(panel.style.left) < left);
+handle.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+document.getElementById('terminal-minimize').click();
+assert.equal(panel.hidden, true);
+await navigate('hackthebox');
+assert.equal(document.querySelectorAll('.pending-table tbody tr').length, 7);
+assert.equal(document.querySelectorAll('.pending-table a').length, 0);
+window.close();
+console.log('Verificados los writeups completos, las imágenes locales, el certificado, la navegación y la terminal flotante.');
