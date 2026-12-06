@@ -71,14 +71,18 @@ const pendingHtb = [
   { slug: 'devel', title: 'Devel', difficulty: 'Easy', tags: ['Windows', 'FTP'] }
 ];
 const dataScript = `window.PORTFOLIO_DATA = ${JSON.stringify({ machines, pendingHtb })};\n`;
-const version = createHash('sha256').update(dataScript).digest('hex').slice(0, 12);
 fs.writeFileSync(path.join(root, 'assets/js/data.js'), dataScript);
 
 const indexPath = path.join(root, 'index.html');
-const index = fs.readFileSync(indexPath, 'utf8');
-const dataScriptTag = /src="assets\/js\/data\.js(?:\?v=[a-f0-9]+)?"/g;
-if ([...index.matchAll(dataScriptTag)].length !== 1) {
-  throw new Error('No se encontró una única referencia a assets/js/data.js en index.html');
+let index = fs.readFileSync(indexPath, 'utf8');
+for (const filename of ['data.js', 'app.js']) {
+  const script = fs.readFileSync(path.join(root, 'assets/js', filename));
+  const version = createHash('sha256').update(script).digest('hex').slice(0, 12);
+  const scriptTag = new RegExp(`src="assets/js/${filename.replace('.', '\\.')}([^" ]*)"`, 'g');
+  if ([...index.matchAll(scriptTag)].length !== 1) {
+    throw new Error(`No se encontró una única referencia a assets/js/${filename} en index.html`);
+  }
+  index = index.replace(scriptTag, `src="assets/js/${filename}?v=${version}"`);
 }
-fs.writeFileSync(indexPath, index.replace(dataScriptTag, `src="assets/js/data.js?v=${version}"`));
+fs.writeFileSync(indexPath, index);
 console.log(`Generados ${machines.length} writeups completos.`);

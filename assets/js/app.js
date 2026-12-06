@@ -236,7 +236,7 @@
           'cat <archivo>    abrir un writeup o about.txt',
           'open <archivo>   abrir un archivo',
           'search <término> buscar máquinas y técnicas',
-          'whoami           mostrar el autor',
+          'whoami           mostrar una breve presentación',
           'clear            limpiar terminal',
           '',
           'Mové la ventana desde la barra superior.',
@@ -250,12 +250,25 @@
         terminalLine(cwd);
         break;
       case 'whoami':
-        terminalLine('4ware1');
+        terminalLine([
+          '4ware1 · CTF player',
+          'Argentina · Offensive pentesting',
+          '',
+          'Registro las máquinas que resuelvo en TryHackMe y Hack The Box:',
+          'desde la enumeración hasta root. Actualmente me preparo para la OSCP.',
+          '',
+          'cat about.txt  →  abrir el perfil completo'
+        ].join('\n'));
         break;
       case 'ls': {
         const target = argument ? resolvePath(argument) : cwd;
         if (directories[target]) terminalLine(directories[target].join('\n'));
-        else terminalLine(`ls: no se encuentra '${argument}'.`, 'error');
+        else {
+          const parent = target.slice(0, target.lastIndexOf('/')) || '/';
+          const filename = target.slice(target.lastIndexOf('/') + 1);
+          if (directories[parent]?.includes(filename)) terminalLine(filename);
+          else terminalLine(`ls: no se encuentra '${argument}'.`, 'error');
+        }
         break;
       }
       case 'cd': {

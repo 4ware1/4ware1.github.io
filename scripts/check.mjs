@@ -20,9 +20,11 @@ for (const asset of document.querySelectorAll('link[href], script[src]')) {
   const url = new URL(asset.getAttribute('href') || asset.getAttribute('src'), window.location.href);
   assert.ok(fs.existsSync(path.join(root, decodeURIComponent(url.pathname.slice(1)))));
 }
-const dataScript = fs.readFileSync(path.join(root, 'assets/js/data.js'));
-const dataVersion = createHash('sha256').update(dataScript).digest('hex').slice(0, 12);
-assert.equal(document.querySelector('script[src^="assets/js/data.js"]').getAttribute('src'), `assets/js/data.js?v=${dataVersion}`);
+for (const filename of ['data.js', 'app.js']) {
+  const script = fs.readFileSync(path.join(root, 'assets/js', filename));
+  const version = createHash('sha256').update(script).digest('hex').slice(0, 12);
+  assert.equal(document.querySelector(`script[src^="assets/js/${filename}"]`).getAttribute('src'), `assets/js/${filename}?v=${version}`);
+}
 const nextRoute = () => new Promise(resolve => setTimeout(resolve, 15));
 async function navigate(route) {
   window.location.hash = `#/${route}`;
@@ -80,6 +82,10 @@ for (const machine of window.PORTFOLIO_DATA.machines) {
 
 document.getElementById('terminal-toggle').click();
 assert.equal(document.getElementById('terminal-window').hidden, false);
+command('whoami');
+assert.match(document.querySelector('#terminal-output .terminal-line:last-child').textContent, /TryHackMe y Hack The Box:[\s\S]*OSCP/);
+command('ls about.txt');
+assert.equal(document.querySelector('#terminal-output .terminal-line:last-child').textContent, 'about.txt');
 command('cd writeups/tryhackme');
 command('cat smol.md');
 await nextRoute();
