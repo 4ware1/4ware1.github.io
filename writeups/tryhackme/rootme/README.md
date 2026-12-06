@@ -112,7 +112,7 @@ find / -user root -perm -4000 -type f 2>/dev/null
 - Shell como **root** (euid=0)
 - Escalada completada
 
-## 🏁 Flags
+## Flags
 
 **User Flag** (en /var/www/user.txt):
 

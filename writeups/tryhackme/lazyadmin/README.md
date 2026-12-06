@@ -2,7 +2,7 @@
 
 # CTF Writeup - LazyAdmin (TryHackMe)
 
-## 📋 Información General
+## Información General
 | Campo          | Valor                              |
 |----------------|------------------------------------|
 | **Plataforma** | TryHackMe                          |
@@ -15,7 +15,7 @@
 **Tags:** #ctf #tryhackme #easy #linux #sweetrice #cms #arbitrary-file-upload #sudo #perl #reverse-shell
 
 ---
-## 🎯 Objetivo
+## Objetivo
 - [x] User Flag: `THM{63e5bce9271952aad1113b6f1ac28a07}`
 - [x] Root Flag: `THM{6637f41d0177b6f37cb20d775124699f}`
 
@@ -52,7 +52,7 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 ---
 
-## 🛠️ Herramientas Utilizadas
+## Herramientas Utilizadas
 
 - **Reconocimiento:**
     - nmap - Escaneo de puertos y versiones
@@ -67,7 +67,7 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 ---
 
-## 🌐 Enumeración Web
+## Enumeración Web
 
 ### Fuzzing de Directorios
 
@@ -120,7 +120,7 @@ dirb http://10.67.145.199 /usr/share/wordlists/dirb/common.txt
 
 ---
 
-## 🚀 Explotación
+## Explotación
 
 ### Initial Access
 
@@ -149,7 +149,7 @@ cat /home/itguy/user.txt
 
 ---
 
-## 📈 Escalación de Privilegios
+## Escalación de Privilegios
 
 ### Enumeración del Sistema
 
@@ -196,7 +196,7 @@ cat /root/root.txt
 ```
 
 ---
-## 🔑 Credenciales Encontradas
+## Credenciales Encontradas
 
 |Usuario|Contraseña|Ubicación/Servicio|
 |---|---|---|

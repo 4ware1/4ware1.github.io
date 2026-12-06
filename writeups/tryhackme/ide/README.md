@@ -2,7 +2,7 @@
 
 ---
 
-## 📋 Información General
+## Información General
 
 |Campo|Valor|
 |---|---|
@@ -17,7 +17,7 @@
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 
 -  User Flag: `02930d21a8eb009f6d26361b2d24a466`
     
@@ -26,7 +26,7 @@
 
 ---
 
-## 🔎 Reconocimiento
+## Reconocimiento
 
 ### Nmap Scan
 
@@ -48,7 +48,7 @@
 
 ---
 
-## 🛠️ Herramientas Utilizadas
+## Herramientas Utilizadas
 
 - **Reconocimiento:**
     
@@ -73,7 +73,7 @@
 
 ---
 
-## 🌐 Enumeración Web
+## Enumeración Web
 
 ### Directorios Interesantes
 
@@ -95,7 +95,7 @@
 
 ---
 
-## 💣 Vulnerabilidades Encontradas
+## Vulnerabilidades Encontradas
 
 ### [VULN-001] Codiad 2.8.4 – Authenticated RCE
 
@@ -114,7 +114,7 @@ Usuarios autenticados pueden ejecutar comandos arbitrarios mediante inyección e
 
 ---
 
-## 🚀 Explotación
+## Explotación
 
 ### Initial Access
 
@@ -142,7 +142,7 @@ Se encontró la contraseña del usuario **drac**, permitiendo cambiar de usuario
 
 ---
 
-## 📈 Escalación de Privilegios
+## Escalación de Privilegios
 
 ### Enumeración del Sistema
 
@@ -174,7 +174,7 @@ Luego:
 
 ---
 
-## 🔑 Credenciales Encontradas
+## Credenciales Encontradas
 
 |Usuario|Contraseña|Ubicación|
 |---|---|---|
@@ -183,7 +183,7 @@ Luego:
 
 ---
 
-## 💡 Lecciones Aprendidas
+## Lecciones Aprendidas
 
 - Hydra puede fallar si el endpoint real es AJAX y no el form HTML
     
@@ -196,7 +196,7 @@ Luego:
 
 ---
 
-## 🔗 Referencias
+## Referencias
 
 - [https://nvd.nist.gov/vuln/detail/CVE-2018-14009](https://nvd.nist.gov/vuln/detail/CVE-2018-14009)
     

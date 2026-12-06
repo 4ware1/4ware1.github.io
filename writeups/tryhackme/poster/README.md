@@ -1,6 +1,6 @@
 # CTF Writeup - Poster (TryHackMe)
 
-## 📋 Información General
+## Información General
 
 |Campo|Valor|
 |---|---|
@@ -16,7 +16,7 @@ Exportar a Hojas de cálculo
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 
 - [x] **User Flag**: `THM{postgresql_fa1l_conf1gurat1on}`
     
@@ -119,7 +119,7 @@ whoami # root
 
 ---
 
-## 🔑 Resumen de Credenciales
+## Resumen de Credenciales
 
 |Usuario|Contraseña|Fuente / Ubicación|
 |---|---|---|
@@ -131,7 +131,7 @@ Exportar a Hojas de cálculo
 
 ---
 
-## 💡 Lecciones Aprendidas
+## Lecciones Aprendidas
 
 1. **Seguridad de Contraseñas:** El uso de una contraseña débil (`password`) en un servicio crítico permitió el acceso inicial mediante fuerza bruta.
     

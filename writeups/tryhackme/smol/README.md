@@ -15,7 +15,7 @@ internal:x:1005:diego,gege,think,xavi`
 
 ```
 
-## 📋 Información General
+## Información General
 
 | Campo          | Valor         |
 | -------------- | ------------- |
@@ -30,13 +30,13 @@ internal:x:1005:diego,gege,think,xavi`
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 
 -  User Flag
 -  Root Flag
 ---
 
-## 🔍 Reconocimiento
+## Reconocimiento
 
 ### Nmap Scan
 
@@ -57,7 +57,7 @@ internal:x:1005:diego,gege,think,xavi`
 
 ---
 
-## 🌐 Enumeración Web
+## Enumeración Web
 
 Se detecta un sitio WordPress en `http://smol.thm`.
 ```
@@ -77,7 +77,7 @@ Plugin: jsmol2wp Version: 1.07 CVE: CVE-2018-20463
 
 ---
 
-## 💣 Vulnerabilidad Crítica – Arbitrary File Read
+## Vulnerabilidad Crítica – Arbitrary File Read
 
 ### [VULN-001] Arbitrary File Read – jsmol2wp
 
@@ -114,7 +114,7 @@ Esto permite:
 
 ---
 
-## 🚀 Explotación
+## Explotación
 
 ### Initial Access – Acceso Inicial
 
@@ -186,7 +186,7 @@ Se guarda como archivo `revshell` y se sirve mediante HTTP.
 
 ---
 
-## 📈 Escalación de Privilegios
+## Escalación de Privilegios
 
 ### Enumeración Inicial
 
@@ -229,7 +229,7 @@ Mediante acceso a backups antiguos (`wordpress.old.zip`) y reutilización de cre
 
 ---
 
-## 🔑 Credenciales Encontradas
+## Credenciales Encontradas
 
 |Usuario|Contraseña|Ubicación|
 |---|---|---|
@@ -239,7 +239,7 @@ Mediante acceso a backups antiguos (`wordpress.old.zip`) y reutilización de cre
 
 ---
 
-## 💡 Lecciones Aprendidas
+## Lecciones Aprendidas
 
 - Los plugins vulnerables siguen siendo un vector crítico
     
