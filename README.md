@@ -4,7 +4,7 @@ Portfolio en [4ware1.github.io](https://4ware1.github.io/) con presentación, ce
 
 ## Interfaz
 
-Navegación como árbol de archivos, fondo carbón y selección ámbar. `/` abre la búsqueda; `Ctrl + \`` muestra la terminal, que se puede arrastrar desde su barra superior.
+Navegación como árbol de archivos, fondo carbón y selección ámbar. `/` abre la búsqueda; <kbd>Ctrl</kbd> + <kbd>&#96;</kbd> muestra la terminal, que se puede arrastrar desde su barra superior.
 
 ![Catálogo de writeups y terminal flotante](docs/previews/hacker-workbench.png)
 
