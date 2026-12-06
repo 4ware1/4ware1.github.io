@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
@@ -16,8 +17,12 @@ for (const filename of ['data.js', 'terminal-window.js', 'app.js']) {
   window.eval(fs.readFileSync(path.join(root, 'assets/js', filename), 'utf8'));
 }
 for (const asset of document.querySelectorAll('link[href], script[src]')) {
-  assert.ok(fs.existsSync(path.join(root, asset.getAttribute('href') || asset.getAttribute('src'))));
+  const url = new URL(asset.getAttribute('href') || asset.getAttribute('src'), window.location.href);
+  assert.ok(fs.existsSync(path.join(root, decodeURIComponent(url.pathname.slice(1)))));
 }
+const dataScript = fs.readFileSync(path.join(root, 'assets/js/data.js'));
+const dataVersion = createHash('sha256').update(dataScript).digest('hex').slice(0, 12);
+assert.equal(document.querySelector('script[src^="assets/js/data.js"]').getAttribute('src'), `assets/js/data.js?v=${dataVersion}`);
 const nextRoute = () => new Promise(resolve => setTimeout(resolve, 15));
 async function navigate(route) {
   window.location.hash = `#/${route}`;

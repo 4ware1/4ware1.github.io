@@ -19,4 +19,4 @@ npm ci
 npm test
 ```
 
-GitHub Pages sirve los archivos de la raíz desde `main`. Incluí el `assets/js/data.js` generado cuando publiques un cambio de contenido.
+GitHub Pages sirve los archivos de la raíz desde `main`. Al cambiar el contenido, el build actualiza `assets/js/data.js` y su versión en `index.html`; incluí ambos archivos al publicar.

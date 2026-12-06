@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
@@ -69,5 +70,15 @@ const pendingHtb = [
   { slug: 'bastard', title: 'Bastard', difficulty: 'Medium', tags: ['Windows', 'Drupal'] },
   { slug: 'devel', title: 'Devel', difficulty: 'Easy', tags: ['Windows', 'FTP'] }
 ];
-fs.writeFileSync(path.join(root, 'assets/js/data.js'), `window.PORTFOLIO_DATA = ${JSON.stringify({ machines, pendingHtb })};\n`);
+const dataScript = `window.PORTFOLIO_DATA = ${JSON.stringify({ machines, pendingHtb })};\n`;
+const version = createHash('sha256').update(dataScript).digest('hex').slice(0, 12);
+fs.writeFileSync(path.join(root, 'assets/js/data.js'), dataScript);
+
+const indexPath = path.join(root, 'index.html');
+const index = fs.readFileSync(indexPath, 'utf8');
+const dataScriptTag = /src="assets\/js\/data\.js(?:\?v=[a-f0-9]+)?"/g;
+if ([...index.matchAll(dataScriptTag)].length !== 1) {
+  throw new Error('No se encontró una única referencia a assets/js/data.js en index.html');
+}
+fs.writeFileSync(indexPath, index.replace(dataScriptTag, `src="assets/js/data.js?v=${version}"`));
 console.log(`Generados ${machines.length} writeups completos.`);
